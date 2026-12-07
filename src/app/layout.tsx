@@ -17,7 +17,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <span className="brand-mark">c</span><span>creator<span className="brand-light">hub</span></span>
             </Link>
             <nav className="main-nav" aria-label="Main navigation">
-              <Link href="/">Explore</Link><Link href="/blog/first-post">Journal</Link><Link href="/about">About</Link>
+              <Link href="/">Explore</Link><Link href="/blog">Journal</Link><Link href="/about">About</Link>
             </nav>
             <Link className="header-cta" href="/dashboard">Open dashboard <span aria-hidden="true">↗</span></Link>
           </header>
