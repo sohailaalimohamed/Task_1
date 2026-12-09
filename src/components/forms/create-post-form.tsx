@@ -53,6 +53,7 @@ export function CreatePostForm({ posts }: CreatePostFormProps) {
         </div>
 
         {state?.success && <p className="form-success" role="status">Your post is out in the world. Nice work.</p>}
+        {state?.message && <p className="field-error" role="alert">{state.message}</p>}
 
         <div className="form-field">
           <label htmlFor="post-title">Title</label>

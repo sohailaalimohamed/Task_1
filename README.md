@@ -29,4 +29,17 @@ The root layout keeps the header and footer visible across routes. App Router fi
 
 ## Creating posts
 
-`src/app/actions/post-actions.ts` validates submissions with the Zod schema in `src/lib/schemas/post.ts`, stores accepted posts in the in-memory `src/lib/posts-store.ts`, and revalidates the dashboard and blog. The form uses React 19 action and optimistic state hooks; the submit button reads pending state from its own child component.
+`src/app/actions/post-actions.ts` validates submissions with the Zod schema in `src/lib/schemas/post.ts`, stores accepted posts in PostgreSQL through Prisma, and revalidates the dashboard and blog. The form uses React 19 action and optimistic state hooks; the submit button reads pending state from its own child component.
+
+## Database and authentication
+
+Week 4 uses Prisma 7 with PostgreSQL and Auth.js. Copy `.env.example` to `.env.local`, then set `DATABASE_URL` to your runtime connection and `DIRECT_URL` to your direct PostgreSQL connection for migrations. Also set `AUTH_SECRET`; add `GITHUB_ID` and `GITHUB_SECRET` to enable GitHub sign-in. Start PostgreSQL before running:
+
+```bash
+npm install
+npx prisma migrate dev --name init
+npm run db:seed
+npm run dev
+```
+
+The development seed creates `admin@creatorhub.dev` (`admin123`), `editor@creatorhub.dev` (`editor123`), and `viewer@creatorhub.dev` (`viewer123`). Seed passwords are hashed with bcryptjs. Keep `.env.local` private. Proxy guards dashboard and admin routes, while the admin page and post publishing Server Action repeat their role checks in the server.
