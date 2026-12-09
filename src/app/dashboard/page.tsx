@@ -17,7 +17,7 @@ export default async function DashboardPage() {
         <div className="stat-card"><span className="stat-label">SAVED IDEAS</span><strong>{stats.savedIdeas}</strong><span className="stat-hint">for a later spark</span></div>
       </div>
       <div className="dashboard-lower">
-        <section className="dashboard-recent"><div className="dashboard-section-heading"><div><p className="eyebrow">FRESH FROM THE JOURNAL</p><h2>Latest notes</h2></div><Link href="/blog">See all <span aria-hidden="true">→</span></Link></div>
+        <section className="dashboard-recent"><div className="dashboard-section-heading"><div><p className="eyebrow">FRESH FROM THE JOURNAL</p><h2>Latest notes</h2></div><Link href="/dashboard/posts">Manage posts <span aria-hidden="true">→</span></Link></div>
           {latestPosts.map((post) => <Link className="recent-post" href={`/blog/${post.slug}`} key={post.slug}><span><small>{post.category}</small><strong>{post.title}</strong></span><span aria-hidden="true">↗</span></Link>)}
         </section>
         <div className="dashboard-cards dashboard-quick-links"><Link className="dashboard-card" href="/blog"><span className="card-icon">↗</span><span className="eyebrow">A PLACE TO BEGIN</span><h2>Read a field note</h2><p>A few thoughts on getting started, even when you’re not quite ready.</p><span className="card-action">Open the journal →</span></Link><Link className="dashboard-card card-accent" href="/about"><span className="card-icon">✳</span><span className="eyebrow">A PLACE TO BELONG</span><h2>Meet your community</h2><p>We’re making room for curious minds and works in progress.</p><span className="card-action">Get to know us →</span></Link></div>

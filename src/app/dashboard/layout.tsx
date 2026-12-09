@@ -7,6 +7,7 @@ export default function DashboardLayout({ children }: Readonly<{ children: React
         <p className="sidebar-label">YOUR STUDIO</p>
         <nav aria-label="Dashboard navigation">
           <Link className="sidebar-link sidebar-active" href="/dashboard"><span aria-hidden="true">◫</span> Overview</Link>
+          <Link className="sidebar-link" href="/dashboard/posts"><span aria-hidden="true">＋</span> Manage posts</Link>
           <Link className="sidebar-link" href="/blog"><span aria-hidden="true">▤</span> Journal</Link>
           <Link className="sidebar-link" href="/about"><span aria-hidden="true">✳</span> Community</Link>
         </nav>
