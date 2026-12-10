@@ -1,15 +1,36 @@
-import { CreatePostForm } from "@/components/forms/create-post-form";
-import { getPostFeed } from "@/lib/posts";
+import { PostsDashboard } from "@/components/dashboard/posts-dashboard";
+import { getDashboardPosts } from "@/lib/dashboard-posts";
+import type { DashboardTab } from "@/components/dashboard/dashboard-nav";
 
-export default async function DashboardPostsPage() {
-  const posts = await getPostFeed();
+type PostsPageProps = {
+  searchParams: Promise<{
+    q?: string | string[];
+    page?: string | string[];
+    tab?: string | string[];
+  }>;
+};
+
+function firstValue(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function DashboardPostsPage({ searchParams }: PostsPageProps) {
+  const params = await searchParams;
+  const query = firstValue(params.q)?.trim().slice(0, 100) ?? "";
+  const requestedPage = Number(firstValue(params.page) ?? "1");
+  const page = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const activeTab: DashboardTab = firstValue(params.tab) === "settings" ? "settings" : "posts";
+  const result = await getDashboardPosts(query, page);
 
   return (
-    <div className="dashboard-home posts-page">
-      <p className="eyebrow"><span className="eyebrow-dot" /> YOUR STUDIO / POSTS</p>
-      <h1>Make it <span>yours.</span></h1>
-      <p className="content-lede">Put a thought into words and send it out to your corner of CreatorHub.</p>
-      <CreatePostForm posts={posts} />
-    </div>
+    <PostsDashboard
+      posts={result.posts}
+      query={result.query}
+      page={result.page}
+      pageSize={result.pageSize}
+      totalPosts={result.totalPosts}
+      totalPages={result.totalPages}
+      activeTab={activeTab}
+    />
   );
 }

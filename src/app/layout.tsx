@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <NuqsAdapter>
         <div className="site-shell">
           <header className="site-header">
             <Link className="brand" href="/" aria-label="CreatorHub home">
@@ -28,6 +30,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <span>© 2025 CreatorHub</span>
           </footer>
         </div>
+        </NuqsAdapter>
       </body>
     </html>
   );

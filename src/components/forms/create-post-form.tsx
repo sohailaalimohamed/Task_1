@@ -9,11 +9,12 @@ type OptimisticPost = Post & { optimistic?: boolean };
 
 type CreatePostFormProps = {
   posts: Post[];
+  showArchive?: boolean;
 };
 
 const initialState: CreatePostState | null = null;
 
-export function CreatePostForm({ posts }: CreatePostFormProps) {
+export function CreatePostForm({ posts, showArchive = true }: CreatePostFormProps) {
   const [state, formAction] = useActionState(createPost, initialState);
   const [visiblePosts, addOptimisticPost] = useOptimistic<OptimisticPost[], OptimisticPost>(
     posts,
@@ -42,7 +43,7 @@ export function CreatePostForm({ posts }: CreatePostFormProps) {
   }
 
   return (
-    <div className="post-manager">
+    <div className={showArchive ? "post-manager" : "space-y-4"}>
       <form className="create-post-form" action={handleSubmit} noValidate>
         <div className="form-heading">
           <div>
@@ -70,7 +71,7 @@ export function CreatePostForm({ posts }: CreatePostFormProps) {
         <div className="form-footer"><p>Your draft is checked before it’s published.</p><SubmitButton /></div>
       </form>
 
-      <section className="managed-posts" aria-live="polite" aria-relevant="additions">
+      {showArchive ? <section className="managed-posts" aria-live="polite" aria-relevant="additions">
         <div className="managed-posts-heading"><div><p className="eyebrow">YOUR CREATORHUB ARCHIVE</p><h2>Published notes <span>{visiblePosts.length}</span></h2></div></div>
         <div className="managed-post-list">
           {visiblePosts.map((post) => (
@@ -80,7 +81,11 @@ export function CreatePostForm({ posts }: CreatePostFormProps) {
             </article>
           ))}
         </div>
-      </section>
+      </section> : visiblePosts[0]?.optimistic ? (
+        <p className="rounded-lg border border-dashed border-primary/40 bg-primary/5 px-4 py-3 text-xs text-muted-foreground" role="status">
+          Publishing “{visiblePosts[0].title}” to your archive...
+        </p>
+      ) : null}
     </div>
   );
 }

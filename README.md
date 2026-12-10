@@ -43,3 +43,7 @@ npm run dev
 ```
 
 The development seed creates `admin@creatorhub.dev` (`admin123`), `editor@creatorhub.dev` (`editor123`), and `viewer@creatorhub.dev` (`viewer123`). Seed passwords are hashed with bcryptjs. Keep `.env.local` private. Proxy guards dashboard and admin routes, while the admin page and post publishing Server Action repeat their role checks in the server.
+
+## Dashboard UI and state
+
+Week 5 uses Tailwind CSS v4 design tokens, shadcn/ui Button, Table, and Dialog components, and a root `NuqsAdapter`. The `/dashboard/posts` Server Component reads `q`, `page`, and `tab` from `searchParams`, then queries published posts with Prisma filtering and `skip`/`take` pagination. Search and pagination update the URL with `shallow: false`; the Settings panel stays mounted in a React 19.2 `<Activity>` boundary so edits survive tab switches. Zustand shares the compact-table preference between Settings and the Posts table. Dashboard tab changes use the browser View Transitions API when available and honor reduced-motion preferences.
