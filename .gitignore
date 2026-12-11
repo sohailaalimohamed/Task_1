@@ -5,3 +5,6 @@ out/
 .env*
 !.env.example
 /src/generated/prisma/
+.vitest/
+test-results/
+playwright-report/
