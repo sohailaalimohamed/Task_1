@@ -21,7 +21,7 @@ export function DashboardNav({ activeTab }: DashboardNavProps) {
   const searchParams = useSearchParams();
 
   function navigateToTab(tab: DashboardTab) {
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(searchParams?.toString() ?? "");
     if (tab === "posts") params.delete("tab");
     else params.set("tab", tab);
 

@@ -1,7 +1,19 @@
 import { getToken } from "next-auth/jwt";
 import { NextResponse, type NextRequest } from "next/server";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function proxy(req: NextRequest) {
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  const clientIp = forwardedFor?.split(",")[0]?.trim() || "unknown";
+  const { isExceeded, retryAfterSeconds } = checkRateLimit(clientIp);
+
+  if (isExceeded) {
+    return new NextResponse("Too Many Requests", {
+      status: 429,
+      headers: { "Retry-After": String(retryAfterSeconds) },
+    });
+  }
+
   const secret = process.env.AUTH_SECRET;
   const token = secret ? await getToken({ req, secret }) : null;
   const { pathname } = req.nextUrl;
@@ -18,5 +30,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/dashboard/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/).*)"],
 };

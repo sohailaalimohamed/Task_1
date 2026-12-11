@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroImage } from "@/components/hero-image";
 
 const features = [
   { number: "01", title: "Find your people", copy: "Meet makers who get what it takes to bring a good idea to life." },
@@ -17,13 +18,7 @@ export default function HomePage() {
           <div className="hero-actions"><Link className="button button-primary" href="/about">Get to know us <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/blog/first-post">Read the journal <span aria-hidden="true">→</span></Link></div>
           <div className="community-note"><div className="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>Good things happen here.</strong><br />Come make something with us.</p></div>
         </div>
-        <div className="hero-art" aria-label="Abstract composition of colorful shapes representing creative ideas" role="img">
-          <div className="art-grid" />
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="art-sun" /><div className="art-card"><span className="card-kicker">MAKE SPACE</span><span className="card-title">for<br />wonder.</span><span className="card-star">✳</span></div>
-          <span className="art-caption">A COMMUNITY IN THE MAKING <span>✳</span></span>
-          <span className="art-index">01 — 03</span>
-        </div>
+        <HeroImage src="/images/hero/home-hero.jpg" alt="Colorful abstract artwork inspiring creative ideas" priority className="hero-art" />
       </section>
       <section className="features-section">
         <div className="section-heading"><p className="eyebrow">THE CREATORHUB WAY</p><h2>Make a little room<br />for <span>what’s next.</span></h2></div>

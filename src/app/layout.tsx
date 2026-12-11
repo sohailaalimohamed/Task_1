@@ -4,7 +4,11 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CreatorHub — Make your next idea matter",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
+  title: {
+    default: "CreatorHub — Make your next idea matter",
+    template: "%s | CreatorHub",
+  },
   description: "A home for independent creators to learn, share, and grow.",
 };
 
