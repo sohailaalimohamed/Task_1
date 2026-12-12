@@ -14,7 +14,7 @@
 ## CI checklist
 
 - [x] GitHub Actions workflow runs on pull requests.
-- [ ] Workflow has run and passed on GitHub for `lab-08-production`.
+- [x] Workflow ran and passed on GitHub for `lab-08-production` ([CI run](https://github.com/sohailaalimohamed/Task_1/actions/runs/48905903824)).
 
 ## Smoke test grid
 
